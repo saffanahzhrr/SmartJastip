@@ -23,6 +23,10 @@ public abstract class BarangJastip {
         return totalBarangTerdaftar;
     }
     
+    public String getKodeBarang() {
+        return this.kodeBarang;
+    }
+    
     public String kodeBarang(String kodeBarang) {
         return this.kodeBarang;
     }
@@ -36,6 +40,10 @@ public abstract class BarangJastip {
     }
     
     public String getNamaBarang() {
+        return this.namaBarang;
+    }
+
+    public String getJudul() {
         return this.namaBarang;
     }
     
@@ -92,6 +100,10 @@ public abstract class BarangJastip {
     
     public void rincianPengiriman() {
         System.out.println("    Standar Pengiriman: Bubble wrap tebal dan box karton.");
+    }
+
+    public void caraPinjam() {
+        rincianPengiriman();
     }
     
     public double hitungTotalBiaya() {

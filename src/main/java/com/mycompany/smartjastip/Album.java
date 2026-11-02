@@ -27,7 +27,7 @@ public class Album extends BarangJastip implements DapatDiinspeksi {
         return this.dapatBenefitPo;
     }
     
-    public void setDapatBenefitPo() {
+    public void setDapatBenefitPo(boolean dapatBenefitPo) {
         this.dapatBenefitPo = dapatBenefitPo;
     }
     
@@ -40,7 +40,7 @@ public class Album extends BarangJastip implements DapatDiinspeksi {
     
     @Override
     public void rincianPengiriman() {
-        System.out.println("    Standar Kirim Album: Wajib kardus tebal dan triple bubble wrap agar outbox tidak damage. ");
+        System.out.println("    Standar Kirim Album: Wajib kardus tebal dan triple bubble wrap agar outbox tidak damage.");
     }
     
     @Override

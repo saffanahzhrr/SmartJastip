@@ -1,6 +1,6 @@
 package com.mycompany.smartjastip;
 
-public class Photocard extends BarangJastip implements DapatDiinspeksi{
+public class Photocard extends BarangJastip implements DapatDiinspeksi {
     private String namaMember;
     private String jenisEvent; // Misal: Lucky Draw Soundwave, Fansign, Broadcast
 
@@ -54,6 +54,6 @@ public class Photocard extends BarangJastip implements DapatDiinspeksi{
     
     @Override
     public void inspeksiKondisi() {
-        System.out.println("    [INSPEKSI] Pengetesan tombol saklar LED dan fungsi pairing Bluetooth konser.");
+        System.out.println("    [INSPEKSI] Pengecekan kondisi fisik photocard (bebas scratch/damage/garis tekukan).");
     }
 }
