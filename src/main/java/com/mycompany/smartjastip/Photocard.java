@@ -1,8 +1,9 @@
 package com.mycompany.smartjastip;
 
 public class Photocard extends BarangJastip implements DapatDiinspeksi {
+    private static final long serialVersionUID = 1L;
     private String namaMember;
-    private String jenisEvent; // Misal: Lucky Draw Soundwave, Fansign, Broadcast
+    private String jenisEvent;
 
     public Photocard(String kodeBarang, String namaBarang, String namaGrup,
                          double hargaRupiah, int beratGram,

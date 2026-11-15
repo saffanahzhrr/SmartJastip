@@ -1,6 +1,7 @@
 package com.mycompany.smartjastip;
 
 public class Album extends BarangJastip implements DapatDiinspeksi {
+    private static final long serialVersionUID = 1L;
     private String versiAlbum;
     private boolean dapatBenefitPo;
     

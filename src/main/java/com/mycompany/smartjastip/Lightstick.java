@@ -1,6 +1,7 @@
 package com.mycompany.smartjastip;
 
 public class Lightstick extends BarangJastip implements DapatDiinspeksi, DapatDiasuransikan {
+    private static final long serialVersionUID = 1L;
     private String versiGenerasi;
     private boolean adaFiturBluetooth; // Fitur sinkronisasi konser via Bluetooth
 

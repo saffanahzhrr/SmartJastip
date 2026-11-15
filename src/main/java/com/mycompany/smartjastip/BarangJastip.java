@@ -1,12 +1,19 @@
 package com.mycompany.smartjastip;
 
-public abstract class BarangJastip {
+import java.io.Serializable;
+
+// WAJIB implements Serializable. Semua subclass (Album, Lightstick, Photocard) otomatis akan mewarisi sifat ini.
+public abstract class BarangJastip implements Serializable {
+    private static final long serialVersionUID = 1L;
+
     private String kodeBarang;
     private String namaBarang;
     private String namaGrup;
     private double hargaRupiah;
     private int beratGram;
     
+    // Variabel static (bersama) tidak akan ikut di-serialize, ini akan kita atur ulang saat muat data
+    public static int totalKoleksiBerhasilDibuat = 0;
     private static int totalBarangTerdaftar = 0;
     
     public BarangJastip(String kodeBarang, String namaBarang, String namaGrup, double hargaRupiah, int beratGram) {
@@ -17,21 +24,23 @@ public abstract class BarangJastip {
         setBeratGram(beratGram);
         
         totalBarangTerdaftar++;
+        totalKoleksiBerhasilDibuat++;
     }
     
     public static int getTotalBarangTerdaftar() {
         return totalBarangTerdaftar;
+    }
+
+    public static void setTotalBarangTerdaftar(int total) {
+        totalBarangTerdaftar = total;
+        totalKoleksiBerhasilDibuat = total;
     }
     
     public String getKodeBarang() {
         return this.kodeBarang;
     }
     
-    public String kodeBarang(String kodeBarang) {
-        return this.kodeBarang;
-    }
-    
-    public void setkodeBarang(String kodeBarang) {
+    public void setKodeBarang(String kodeBarang) {
         if (kodeBarang != null && !kodeBarang.trim().isEmpty()) {
             this.kodeBarang = kodeBarang;
         } else {
@@ -43,6 +52,7 @@ public abstract class BarangJastip {
         return this.namaBarang;
     }
 
+    // Alias getter judul untuk keselarasan materi modul
     public String getJudul() {
         return this.namaBarang;
     }
@@ -56,6 +66,11 @@ public abstract class BarangJastip {
     }
     
     public String getNamaGrup() {
+        return this.namaGrup;
+    }
+
+    // Alias getter pengarang untuk keselarasan materi modul
+    public String getPengarang() {
         return this.namaGrup;
     }
     
@@ -102,6 +117,7 @@ public abstract class BarangJastip {
         System.out.println("    Standar Pengiriman: Bubble wrap tebal dan box karton.");
     }
 
+    // Alias method caraPinjam untuk keselarasan materi modul
     public void caraPinjam() {
         rincianPengiriman();
     }
@@ -118,4 +134,9 @@ public abstract class BarangJastip {
     }
     
     public abstract void hitungPajakBeaCukai();
+
+    // Alias method untuk keselarasan modul
+    public void hitungDendaKeterlambatan() {
+        hitungPajakBeaCukai();
+    }
 }

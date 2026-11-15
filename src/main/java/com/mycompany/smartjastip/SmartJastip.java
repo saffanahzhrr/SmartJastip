@@ -11,15 +11,23 @@ public class SmartJastip {
             TokoJastip jastipan = new TokoJastip("Smart Jastip K-Pop (Seoul to Indo)");
             jastipan.bukaJastipan();
 
-            jastipan.tambahKoleksi(new Album("ALB-01", "New Wave", "TREASURE", 285000, 650, "Ice Ver.", true));
-            jastipan.tambahKoleksi(new Album("ALB-02", "Choom", "BABYMONSTER", 240000, 420, "Metallic Ver.", true));
-            jastipan.tambahKoleksi(new Lightstick("LS-01", "Teulight", "TREASURE", 850000, 480, "Ver 2", true));
-            jastipan.tambahKoleksi(new Lightstick("LS-02", "Bbyongbong", "BLACKPINK", 990000, 390, "Special Edition", true));
-            jastipan.tambahKoleksi(new Photocard("PC-01", "Choom", "BABYMONSTER", 175000, 25, "Ahyeon", "Plushie Keyring Ver."));
+            // DEMO DESERIALIZATION: Memuat data secara otomatis dari file .dat di awal program berjalan
+            jastipan.muatDataDariFile();
 
-            jastipan.tambahMember(new Member("CUST-001", "Saffanah Azzahra"));
-            jastipan.tambahMember(new Member("CUST-002", "Jung Ahyeon"));
-            jastipan.tambahMember(new Member("CUST-003", "Enami Asa"));
+            // Inisialisasi data awal jika belum ada data tersimpan (pertama kali dijalankan)
+            if (jastipan.getJumlahKoleksi() == 0) {
+                jastipan.tambahKoleksi(new Album("ALB-01", "New Wave", "TREASURE", 285000, 650, "Ice Ver.", true));
+                jastipan.tambahKoleksi(new Album("ALB-02", "Choom", "BABYMONSTER", 240000, 420, "Metallic Ver.", true));
+                jastipan.tambahKoleksi(new Lightstick("LS-01", "Teulight", "TREASURE", 850000, 480, "Ver 2", true));
+                jastipan.tambahKoleksi(new Lightstick("LS-02", "Bbyongbong", "BLACKPINK", 990000, 390, "Special Edition", true));
+                jastipan.tambahKoleksi(new Photocard("PC-01", "Choom", "BABYMONSTER", 175000, 25, "Ahyeon", "Plushie Keyring Ver."));
+            }
+
+            if (jastipan.getDataMember().isEmpty()) {
+                jastipan.tambahMember(new Member("CUST-001", "Saffanah Azzahra"));
+                jastipan.tambahMember(new Member("CUST-002", "Jung Ahyeon"));
+                jastipan.tambahMember(new Member("CUST-003", "Enami Asa"));
+            }
 
             boolean isRunning = true;
 
@@ -30,8 +38,9 @@ public class SmartJastip {
                 System.out.println("3. Cari Koleksi");
                 System.out.println("4. Manajemen Member");
                 System.out.println("5. Peminjaman (Demo Association)");
-                System.out.println("6. Keluar");
-                System.out.print("Pilih Menu: 1-6: ");
+                System.out.println("6. Baca File Log Transaksi (Demo File I/O Teks)");
+                System.out.println("7. Simpan & Keluar");
+                System.out.print("Pilih Menu: 1-7: ");
 
                 int pilihan;
                 try {
@@ -133,9 +142,9 @@ public class SmartJastip {
                     case 5 -> {
                         System.out.println("\n-- Sistem Peminjaman (Asosiasi) --");
                         System.out.print("Masukkan ID Peminjam: ");
-                        String inputNpm = scanner.nextLine();
+                        String inputId = scanner.nextLine();
 
-                        Pelanggan peminjam = jastipan.getMember(inputNpm);
+                        Pelanggan peminjam = jastipan.getMember(inputId);
 
                         if (peminjam == null) {
                             System.out.println("Gagal: Member belum terdaftar!");
@@ -158,6 +167,14 @@ public class SmartJastip {
                     }
 
                     case 6 -> {
+                        // DEMO MEMBACA FILE TEKS
+                        jastipan.bacaLogTransaksi();
+                    }
+
+                    case 7 -> {
+                        System.out.println("Menyimpan sesi ke database internal...");
+                        // DEMO SERIALIZATION: Membekukan seluruh data memori ke file sebelum keluar
+                        jastipan.simpanDataKeFile();
                         System.out.println("Terima kasih telah menggunakan Smart Jastip!");
                         isRunning = false;
                     }

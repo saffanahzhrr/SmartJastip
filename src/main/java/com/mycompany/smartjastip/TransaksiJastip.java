@@ -1,14 +1,8 @@
 package com.mycompany.smartjastip;
 
-/**
- * Class Transaksi / Layanan untuk menerapkan konsep ASSOCIATION (Asosiasi).
- * 
- * Karakteristik Asosiasi:
- * 1. Bentuk relasi antar-objek yang paling longgar (Loose Coupling).
- * 2. Objek Pelanggan dan objek BarangJastip berinteraksi hanya lewat method
- *    (dilewatkan sebagai parameter method).
- * 3. Masing-masing objek memiliki siklus hidup mandiri dan tidak saling memiliki.
- */
+import java.io.FileWriter;
+import java.io.IOException;
+
 public class TransaksiJastip {
 
     public static void prosesTransaksi(Pelanggan pelanggan, BarangJastip barang) {
@@ -30,9 +24,21 @@ public class TransaksiJastip {
 
         System.out.printf("Total    : Rp%,.0f (Harga + Fee Jastip Rp50.000)%n", barang.hitungTotalBiaya());
         System.out.println("========================================");
+
+        // 1. FILE I/O (WRITE): Menulis riwayat transaksi ke dalam format teks biasa
+        // Parameter 'true' pada FileWriter berarti kita menambahkan (append) data, bukan menimpanya
+        try {
+            FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true);
+            String log = "Peminjam: " + pelanggan.getNama() + " (" + pelanggan.getIdPelanggan() + ") | Item: " + barang.getNamaBarang() + " (" + barang.getNamaGrup() + ") | Total: Rp" + String.format("%,.0f", barang.hitungTotalBiaya()) + "\n";
+            pipaTulis.write(log); // Menyemprotkan data teks ke dalam file
+            pipaTulis.close();
+            System.out.println("-> [SYSTEM LOG] Transaksi berhasil dicatat ke file log_transaksi.txt");
+        } catch (IOException e) {
+            System.out.println("Peringatan: Gagal menulis log transaksi ke file. " + e.getMessage());
+        }
     }
 
-    // Alias method untuk keselarasan 100% dengan modul praktikum
+    // Alias method untuk keselarasan modul praktikum
     public static void prosesPinjam(Pelanggan anggota, BarangJastip koleksi) {
         prosesTransaksi(anggota, koleksi);
     }
