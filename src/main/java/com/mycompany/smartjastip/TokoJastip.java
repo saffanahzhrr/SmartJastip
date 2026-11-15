@@ -136,25 +136,21 @@ public class TokoJastip {
         lihatSemuaKoleksi();
     }
 
-    public void cariKoleksi(String judul) throws KoleksiTidakDitemukanException {
-        System.out.println("Mencari Koleksi dengan Judul: " + judul);
+    public void cariKoleksi(String judul) throws BarangTidakDitemukanException {
+        cariBarang(judul);
+    }
+
+    public void cariBarang(String nama) throws BarangTidakDitemukanException {
+        System.out.println("Mencari Barang dengan Nama/Grup: " + nama);
         boolean ditemukan = false;
         for (BarangJastip k : daftarKoleksi) {
-            if (k.getNamaBarang().equalsIgnoreCase(judul) || k.getNamaGrup().equalsIgnoreCase(judul)) {
+            if (k.getNamaBarang().equalsIgnoreCase(nama) || k.getNamaGrup().equalsIgnoreCase(nama)) {
                 k.tampilkanInfo();
                 ditemukan = true;
             }
         }
         if (!ditemukan) {
-            throw new KoleksiTidakDitemukanException("Gagal: Koleksi dengan judul '" + judul + "' tidak terdaftar di sistem.");
-        }
-    }
-
-    public void cariBarang(String nama) throws BarangTidakDitemukanException {
-        try {
-            cariKoleksi(nama);
-        } catch (KoleksiTidakDitemukanException e) {
-            throw new BarangTidakDitemukanException(e.getMessage());
+            throw new BarangTidakDitemukanException("Gagal: Barang dengan nama/grup '" + nama + "' tidak terdaftar di sistem.");
         }
     }
 

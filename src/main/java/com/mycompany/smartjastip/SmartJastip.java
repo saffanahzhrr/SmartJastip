@@ -108,8 +108,8 @@ public class SmartJastip {
                         String kataKunci = scanner.nextLine();
 
                         try {
-                            jastipan.cariKoleksi(kataKunci);
-                        } catch (KoleksiTidakDitemukanException e) {
+                            jastipan.cariBarang(kataKunci);
+                        } catch (BarangTidakDitemukanException e) {
                             System.out.println("Peringatan: " + e.getMessage());
                         }
                     }
@@ -159,7 +159,7 @@ public class SmartJastip {
                             if (noKoleksi >= 0 && noKoleksi < jastipan.getJumlahKoleksi()) {
                                 BarangJastip itemPinjam = jastipan.getKoleksiInt(noKoleksi);
 
-                                TransaksiPeminjaman.prosesPinjam(peminjam, itemPinjam);
+                                TransaksiJastip.prosesTransaksi(peminjam, itemPinjam);
                             } else {
                                 System.out.println("Nomor koleksi tidak valid!");
                             }
