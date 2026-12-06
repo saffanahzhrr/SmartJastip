@@ -33,6 +33,14 @@ public class Album extends BarangJastip implements DapatDiinspeksi {
     }
     
     @Override
+    public String getInfoTeks() {
+        String statusPob = this.dapatBenefitPo ? "Inc. POB" : "No POB";
+        return String.format("[Album]      %s - %s | Grup: %s | Rp%,.0f | %d g | Versi: %s (%s)",
+                getKodeBarang(), getNamaBarang(), getNamaGrup(), getHargaRupiah(), getBeratGram(),
+                this.versiAlbum, statusPob);
+    }
+
+    @Override
     public void tampilkanInfo() {
         String statusPob = this.dapatBenefitPo ? "Ya (Inc. POB Web)" : "Tidak (No POB)";
         System.out.printf("ALBUM: %-10s | Grup: %-10s | Rp%,10.0f | Berat: %4d g | Versi: %-12s | POB: %s%n",

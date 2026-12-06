@@ -3,7 +3,7 @@ package com.mycompany.smartjastip;
 public class Lightstick extends BarangJastip implements DapatDiinspeksi, DapatDiasuransikan {
     private static final long serialVersionUID = 1L;
     private String versiGenerasi;
-    private boolean adaFiturBluetooth; // Fitur sinkronisasi konser via Bluetooth
+    private boolean adaFiturBluetooth;
 
     public Lightstick(String kodeBarang, String namaBarang, String namaGrup,
                           double hargaRupiah, int beratGram,
@@ -31,6 +31,14 @@ public class Lightstick extends BarangJastip implements DapatDiinspeksi, DapatDi
 
     public void setAdaFiturBluetooth(boolean adaFiturBluetooth) {
         this.adaFiturBluetooth = adaFiturBluetooth;
+    }
+
+    @Override
+    public String getInfoTeks() {
+        String statusBt = this.adaFiturBluetooth ? "Bluetooth Sync" : "Manual";
+        return String.format("[Lightstick] %s - %s | Grup: %s | Rp%,.0f | %d g | Gen: %s (%s)",
+                getKodeBarang(), getNamaBarang(), getNamaGrup(), getHargaRupiah(), getBeratGram(),
+                this.versiGenerasi, statusBt);
     }
 
     @Override

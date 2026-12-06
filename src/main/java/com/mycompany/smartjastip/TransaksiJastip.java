@@ -2,43 +2,49 @@ package com.mycompany.smartjastip;
 
 import java.io.FileWriter;
 import java.io.IOException;
+import java.time.LocalDate;
 
 public class TransaksiJastip {
 
     public static void prosesTransaksi(Pelanggan pelanggan, BarangJastip barang) {
-        System.out.println("\n===== STRUK TRANSAKSI =====");
-        System.out.println("Peminjam : " + pelanggan.getNama() + " (" + pelanggan.getIdPelanggan() + ")");
-        System.out.println("Item     : " + barang.getNamaBarang() + " (" + barang.getNamaGrup() + ")");
-        System.out.println("Status   : Berhasil dicatat di sistem.");
-        System.out.println("----------------------------------------");
-        
-        barang.rincianPengiriman();
-
-        if (barang instanceof DapatDiinspeksi) {
-            ((DapatDiinspeksi) barang).inspeksiKondisi();
-        }
-
-        if (barang instanceof DapatDiasuransikan) {
-            ((DapatDiasuransikan) barang).klaimGaransi();
-        }
-
-        System.out.printf("Total    : Rp%,.0f (Harga + Fee Jastip Rp50.000)%n", barang.hitungTotalBiaya());
-        System.out.println("========================================");
-
-        // 1. FILE I/O (WRITE): Menulis riwayat transaksi ke dalam format teks biasa
-        // Parameter 'true' pada FileWriter berarti kita menambahkan (append) data, bukan menimpanya
-        try {
-            FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true);
-            String log = "Peminjam: " + pelanggan.getNama() + " (" + pelanggan.getIdPelanggan() + ") | Item: " + barang.getNamaBarang() + " (" + barang.getNamaGrup() + ") | Total: Rp" + String.format("%,.0f", barang.hitungTotalBiaya()) + "\n";
-            pipaTulis.write(log); // Menyemprotkan data teks ke dalam file
-            pipaTulis.close();
-            System.out.println("-> [SYSTEM LOG] Transaksi berhasil dicatat ke file log_transaksi.txt");
-        } catch (IOException e) {
-            System.out.println("Peringatan: Gagal menulis log transaksi ke file. " + e.getMessage());
-        }
+        prosesTransaksiGUI(pelanggan, barang, LocalDate.now());
     }
 
-    // Alias method untuk keselarasan modul praktikum
+    public static String prosesTransaksiGUI(Pelanggan pelanggan, BarangJastip barang, LocalDate tanggalTransaksi) {
+        StringBuilder struk = new StringBuilder();
+        struk.append("Member  : ").append(pelanggan.getNama()).append(" (").append(pelanggan.getIdPelanggan()).append(")\n");
+        struk.append("Barang  : ").append(barang.getNamaBarang()).append(" - ").append(barang.getNamaGrup()).append("\n");
+        struk.append("Kode    : ").append(barang.getKodeBarang()).append("\n");
+        struk.append("Tanggal : ").append(tanggalTransaksi).append("\n");
+        struk.append("Total   : Rp").append(String.format("%,.0f", barang.hitungTotalBiaya()))
+             .append(" (Harga + Fee Jastip Rp50.000)\n");
+        struk.append("Status  : Berhasil dicatat di sistem.\n");
+
+        barang.rincianPengiriman();
+        if (barang instanceof DapatDiinspeksi) {
+            ((DapatDiinspeksi) barang).inspeksiKondisi();
+            struk.append("Inspeksi: Lulus pengecekan fisik standar jastip.\n");
+        }
+        if (barang instanceof DapatDiasuransikan) {
+            ((DapatDiasuransikan) barang).klaimGaransi();
+            struk.append("Asuransi: Dilindungi garansi unit elektronik.");
+        } else {
+            struk.append("Asuransi: Packing bubble wrap + kardus standar.");
+        }
+
+        try (FileWriter pipaTulis = new FileWriter("log_transaksi.txt", true)) {
+            String log = "[" + tanggalTransaksi + "] Member: " + pelanggan.getNama()
+                    + " (" + pelanggan.getIdPelanggan() + ") | Item: " + barang.getNamaBarang()
+                    + " (" + barang.getNamaGrup() + ") | Total: Rp"
+                    + String.format("%,.0f", barang.hitungTotalBiaya()) + "\n";
+            pipaTulis.write(log);
+        } catch (IOException e) {
+            struk.append("\n[Peringatan Log] Gagal menulis log_transaksi.txt: ").append(e.getMessage());
+        }
+
+        return struk.toString();
+    }
+
     public static void prosesPinjam(Pelanggan anggota, BarangJastip koleksi) {
         prosesTransaksi(anggota, koleksi);
     }

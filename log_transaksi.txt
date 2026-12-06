@@ -1,3 +1,5 @@
 Peminjam: Saffanah Azzahra (CUST-001) | Item: New Wave (TREASURE) | Total: Rp335,000
 Peminjam: Jung Ahyeon (CUST-002) | Item: Teulight (TREASURE) | Total: Rp900,000
 Peminjam: Enami Asa (CUST-003) | Item: Choom (BABYMONSTER) | Total: Rp290,000
+Peminjam: Saffanah Azzahra (CUST-001) | Item: Teulight (TREASURE) | Total: Rp900,000
+Peminjam: Jung Ahyeon (CUST-002) | Item: Monlight (BABYMONSTER) | Total: Rp1,050,000

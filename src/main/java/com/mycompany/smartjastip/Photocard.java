@@ -38,6 +38,13 @@ public class Photocard extends BarangJastip implements DapatDiinspeksi {
     }
 
     @Override
+    public String getInfoTeks() {
+        return String.format("[Photocard]  %s - %s | Grup: %s | Rp%,.0f | %d g | Member: %s (%s)",
+                getKodeBarang(), getNamaBarang(), getNamaGrup(), getHargaRupiah(), getBeratGram(),
+                this.namaMember, this.jenisEvent);
+    }
+
+    @Override
     public void tampilkanInfo() {
         System.out.printf("PHOTOCARD: %-10s | Grup: %-10s | Rp%,10.0f | Berat: %4d g | Member: %-11s | Event: %s%n",
                 getNamaBarang(), getNamaGrup(), getHargaRupiah(), getBeratGram(), this.namaMember, this.jenisEvent);

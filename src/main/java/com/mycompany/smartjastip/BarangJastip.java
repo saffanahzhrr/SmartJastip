@@ -1,8 +1,8 @@
 package com.mycompany.smartjastip;
 
 import java.io.Serializable;
+import java.time.LocalDate;
 
-// WAJIB implements Serializable. Semua subclass (Album, Lightstick, Photocard) otomatis akan mewarisi sifat ini.
 public abstract class BarangJastip implements Serializable {
     private static final long serialVersionUID = 1L;
 
@@ -11,18 +11,25 @@ public abstract class BarangJastip implements Serializable {
     private String namaGrup;
     private double hargaRupiah;
     private int beratGram;
-    
-    // Variabel static (bersama) tidak akan ikut di-serialize, ini akan kita atur ulang saat muat data
+
+    private String asalRilis = "Korea Selatan (Weverse/Ktown4u)";
+    private LocalDate tanggalMasuk;
+    private String catatan = "-";
+    private Boolean tersedia = Boolean.TRUE;
+
     public static int totalKoleksiBerhasilDibuat = 0;
     private static int totalBarangTerdaftar = 0;
-    
+
     public BarangJastip(String kodeBarang, String namaBarang, String namaGrup, double hargaRupiah, int beratGram) {
-        this.kodeBarang = kodeBarang;
+        if (kodeBarang == null || kodeBarang.trim().isEmpty()) {
+            throw new IllegalArgumentException("Kode barang tidak boleh kosong!");
+        }
+        this.kodeBarang = kodeBarang.trim();
         this.namaBarang = namaBarang;
         this.namaGrup = namaGrup;
         setHargaRupiah(hargaRupiah);
         setBeratGram(beratGram);
-        
+
         totalBarangTerdaftar++;
         totalKoleksiBerhasilDibuat++;
     }
@@ -52,7 +59,6 @@ public abstract class BarangJastip implements Serializable {
         return this.namaBarang;
     }
 
-    // Alias getter judul untuk keselarasan materi modul
     public String getJudul() {
         return this.namaBarang;
     }
@@ -69,7 +75,6 @@ public abstract class BarangJastip implements Serializable {
         return this.namaGrup;
     }
 
-    // Alias getter pengarang untuk keselarasan materi modul
     public String getPengarang() {
         return this.namaGrup;
     }
@@ -90,24 +95,72 @@ public abstract class BarangJastip implements Serializable {
         if (hargaRupiah > 0) {
             this.hargaRupiah = hargaRupiah;
         } else {
-            System.out.println("Peringatan! Harga barang harus bernilai positif. Nilai default Rp 50.000 digunakan.");
-            this.hargaRupiah = 50000;
+            throw new IllegalArgumentException("Harga barang harus bernilai lebih dari Rp 0!");
         }
     }
-    
+
     public int getBeratGram() {
         return this.beratGram;
     }
-    
+
     public void setBeratGram(int beratGram) {
-        if (beratGram > 0) {
+        if (beratGram >= 10) {
             this.beratGram = beratGram;
         } else {
-            System.out.println("Peringatan! Berat barang minimal 10 gram. Nilai default digunakan.");
-            this.beratGram = 50;
+            throw new IllegalArgumentException("Berat barang minimal 10 gram!");
         }
     }
-    
+
+    public String getAsalRilis() {
+        return (asalRilis == null || asalRilis.isBlank()) ? "Korea Selatan (Weverse/Ktown4u)" : asalRilis;
+    }
+
+    public void setAsalRilis(String asalRilis) {
+        this.asalRilis = asalRilis;
+    }
+
+    public LocalDate getTanggalMasuk() {
+        return tanggalMasuk;
+    }
+
+    public void setTanggalMasuk(LocalDate tanggalMasuk) {
+        this.tanggalMasuk = tanggalMasuk;
+    }
+
+    public String getCatatan() {
+        return (catatan == null || catatan.isBlank()) ? "-" : catatan;
+    }
+
+    public void setCatatan(String catatan) {
+        this.catatan = catatan;
+    }
+
+    public boolean isTersedia() {
+        return tersedia == null || tersedia;
+    }
+
+    public void setTersedia(boolean tersedia) {
+        this.tersedia = tersedia;
+    }
+
+    public String getInfoTeks() {
+        return String.format("[%s] %s | Grup: %s | Harga: Rp%,.0f | Berat: %d g",
+                this.kodeBarang, this.namaBarang, this.namaGrup, this.hargaRupiah, this.beratGram);
+    }
+
+    public String getDetailLengkap() {
+        String tgl = (tanggalMasuk != null) ? tanggalMasuk.toString() : "-";
+        String status = isTersedia() ? "Tersedia (Open Slot Jastip)" : "Sold Out / Tutup PO";
+        String garansi = (this instanceof DapatDiasuransikan) ? "Tersedia (Elektronik)" : "Standar Packing";
+        return getInfoTeks()
+                + "\nAsal Batch     : " + getAsalRilis()
+                + "\nTanggal Input  : " + tgl
+                + "\nStatus Slot    : " + status
+                + "\nProteksi       : " + garansi
+                + String.format("\nEstimasi Total : Rp%,.0f (incl. Fee Jastip Rp50.000)", hitungTotalBiaya())
+                + "\nCatatan        : " + getCatatan();
+    }
+
     public void tampilkanInfo() {
         System.out.printf("[%s] %-12s | Grup: %-12s | Harga: Rp%,10.0f | Berat: %4d g%n",
                 this.kodeBarang, this.namaBarang, this.namaGrup, this.hargaRupiah, this.beratGram);
@@ -117,7 +170,6 @@ public abstract class BarangJastip implements Serializable {
         System.out.println("    Standar Pengiriman: Bubble wrap tebal dan box karton.");
     }
 
-    // Alias method caraPinjam untuk keselarasan materi modul
     public void caraPinjam() {
         rincianPengiriman();
     }
@@ -135,7 +187,6 @@ public abstract class BarangJastip implements Serializable {
     
     public abstract void hitungPajakBeaCukai();
 
-    // Alias method untuk keselarasan modul
     public void hitungDendaKeterlambatan() {
         hitungPajakBeaCukai();
     }

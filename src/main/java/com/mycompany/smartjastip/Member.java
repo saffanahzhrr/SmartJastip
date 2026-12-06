@@ -8,4 +8,8 @@ public class Member extends Pelanggan implements Serializable {
     public Member(String id, String nama) {
         super(id, nama);
     }
+
+    public Member(String id, String nama, String email) {
+        super(id, nama, email);
+    }
 }

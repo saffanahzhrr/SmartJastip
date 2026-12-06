@@ -2,16 +2,21 @@ package com.mycompany.smartjastip;
 
 import java.io.Serializable;
 
-// WAJIB implements Serializable agar objek ini bisa disimpan ke Harddisk
 public class Pelanggan implements Serializable {
-    private static final long serialVersionUID = 1L; // Pengaman identitas versi objek
+    private static final long serialVersionUID = 1L;
 
     private String id;
     private String nama;
+    private String email;
 
     public Pelanggan(String id, String nama) {
+        this(id, nama, "-");
+    }
+
+    public Pelanggan(String id, String nama, String email) {
         this.id = id;
         this.nama = nama;
+        this.email = email;
     }
 
     public String getId() {
@@ -30,16 +35,15 @@ public class Pelanggan implements Serializable {
         this.nama = nama;
     }
 
-    // Alias getter untuk kompatibilitas
+    public String getEmail() {
+        return (this.email == null || this.email.isBlank()) ? "-" : this.email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
     public String getIdPelanggan() {
         return this.id;
-    }
-
-    public String getNpm() {
-        return this.id;
-    }
-
-    public void setNpm(String npm) {
-        this.id = npm;
     }
 }
